@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operazioni in colonna · addizione, sottrazione, moltiplicazione e divisione passo passo</title>
+  <meta name="description" content="Impara a fare a mano, con carta e penna, addizione, sottrazione, moltiplicazione e divisione in colonna: ogni passo spiegato, con riporti, prestiti e prova.">
+  <link rel="icon" href="icone/icona.svg" type="image/svg+xml">
+  <link rel="icon" href="icone/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f4e79">
+  <meta name="apple-mobile-web-app-title" content="Operazioni">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <header class="testata">
+    <div class="contenitore">
+      <h1>Operazioni in colonna</h1>
+      <p>Addizione, sottrazione, moltiplicazione e divisione con carta e penna, un passo alla volta</p>
+    </div>
+  </header>
+
+  <main id="contenuto" class="contenitore">
+    <nav class="schede" role="tablist" aria-label="Operazioni">
+      <button role="tab" id="tab-addizione" data-op="addizione" aria-selected="true"><span class="simbolo">+</span> Addizione</button>
+      <button role="tab" id="tab-sottrazione" data-op="sottrazione" aria-selected="false"><span class="simbolo">−</span> Sottrazione</button>
+      <button role="tab" id="tab-moltiplicazione" data-op="moltiplicazione" aria-selected="false"><span class="simbolo">×</span> Moltiplicazione</button>
+      <button role="tab" id="tab-divisione" data-op="divisione" aria-selected="false"><span class="simbolo">÷</span> Divisione</button>
+    </nav>
+
+    <section class="pannello" role="tabpanel" aria-labelledby="tab-addizione" id="pannello">
+      <p id="intro" class="intro"></p>
+
+      <form id="dati" class="dati" autocomplete="off">
+        <div id="campi" class="campi"></div>
+        <div class="bottoni-dati">
+          <button type="submit" class="primario">Mostra i passi</button>
+          <button type="button" id="bCaso">🎲 Esempio a caso</button>
+        </div>
+        <label id="opzEstesa" class="opzione" hidden>
+          <input type="checkbox" id="estesa">
+          Scrivi anche le moltiplicazioni e le sottrazioni (versione lunga, per chi comincia)
+        </label>
+        <p id="errore" class="errore" role="alert"></p>
+      </form>
+
+      <div class="lavagna">
+        <div class="foglio-box" id="foglioBox" tabindex="0" aria-label="Foglio a quadretti con l'operazione. Usa le frecce per cambiare passo.">
+          <div id="foglio" class="foglio" role="img" aria-label=""></div>
+        </div>
+
+        <div class="passo">
+          <div class="passo-testa">
+            <span id="contatore"></span>
+            <div class="avanzamento" aria-hidden="true"><div id="barra"></div></div>
+          </div>
+          <p id="testo" aria-live="polite"></p>
+          <p id="prova" class="prova" hidden></p>
+        </div>
+
+        <div class="comandi">
+          <button type="button" id="bRicomincia" title="Ricomincia (tasto Home)">⏮<span class="lungo"> Ricomincia</span></button>
+          <button type="button" id="bIndietro" aria-label="Passo precedente" title="Passo precedente (freccia sinistra)">◀ Indietro</button>
+          <button type="button" id="bAvanti" class="primario" aria-label="Passo successivo" title="Passo successivo (freccia destra)">Avanti ▶</button>
+          <button type="button" id="bPlay" title="Riproduci tutti i passi (barra spaziatrice)">⏵ Riproduci</button>
+          <label class="velocita">Velocità
+            <input id="velocita" type="range" min="0.5" max="3" step="0.25" value="1">
+          </label>
+        </div>
+        <p class="suggerimento">Puoi usare anche le frecce ← → della tastiera, oppure toccare il foglio per andare avanti.</p>
+      </div>
+
+      <div class="schede-info">
+        <section class="info">
+          <h2>Come si fa, in breve</h2>
+          <ol id="regole"></ol>
+        </section>
+        <section class="info">
+          <h2>Le parole giuste</h2>
+          <dl id="parole"></dl>
+        </section>
+      </div>
+
+      <section class="info legenda">
+        <h2>Cosa vuol dire sul foglio</h2>
+        <ul>
+          <li><span class="campione riporto">1</span> numero piccolo in alto: un <strong>riporto</strong> (o, nella sottrazione, la cifra dopo il prestito)</li>
+          <li><span class="campione barrato">5</span> cifra barrata: ha dato 1 in <strong>prestito</strong> alla colonna di destra</li>
+          <li><span class="campione evid">7</span> caselle colorate: quelle che si usano nel passo che stai leggendo</li>
+          <li><span class="campione risultato">8</span> in blu: il <strong>risultato</strong></li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <div class="contenitore">Operazioni in colonna · codice MIT, testi CC BY-SA 4.0 · <a href="https://github.com/ProgectRL/operazioni-in-colonna">Codice su GitHub</a></div>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "id": "/operazioni-in-colonna/",
+  "name": "Operazioni in colonna",
+  "short_name": "Operazioni",
+  "description": "Addizione, sottrazione, moltiplicazione e divisione in colonna, con carta e penna, spiegate passo passo",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1ea",
+  "theme_color": "#1f4e79",
+  "icons": [
+    { "src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone/icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
